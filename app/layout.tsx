@@ -1,0 +1,32 @@
+import type React from "react"
+import type { Metadata } from "next"
+import { GeistSans } from "geist/font/sans"
+import { GeistMono } from "geist/font/mono"
+import { Analytics } from "@vercel/analytics/next"
+import { Suspense } from "react"
+import { AuthProvider } from "@/contexts/auth-context"
+import "./globals.css"
+
+export const metadata: Metadata = {
+  title: "Usman Javed - MERN Stack Developer",
+  description:
+    "Portfolio of Usman Javed, a passionate MERN Stack Developer building modern web applications with React, Node.js, and cutting-edge technologies.",
+  generator: "mrusman01",
+}
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode
+}>) {
+  return (
+    <html lang="en">
+      <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable}`}>
+        <AuthProvider>
+          <Suspense fallback={null}>{children}</Suspense>
+        </AuthProvider>
+        <Analytics />
+      </body>
+    </html>
+  )
+}
